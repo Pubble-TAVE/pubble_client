@@ -7,12 +7,14 @@ interface HeaderSearchProps {
   placeholder: string;
   defaultQuery?: string;
   onSelect?: (item: SearchResult) => void;
+  className?: string;
 }
 
 export default function HeaderSearch({
   placeholder,
   defaultQuery = '',
   onSelect,
+  className,
 }: HeaderSearchProps) {
   const listboxId = useId();
   const [query, setQuery] = useState(defaultQuery);
@@ -73,7 +75,7 @@ export default function HeaderSearch({
   };
 
   return (
-    <div className="relative w-81.25">
+    <div className={cn('relative w-81.25', className)}>
       <input
         type="text"
         role="combobox"

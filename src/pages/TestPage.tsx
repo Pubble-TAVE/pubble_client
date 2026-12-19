@@ -4,6 +4,7 @@ import BellIcon from '@/assets/icons/bell.svg?react';
 import SettingsIcon from '@/assets/icons/settings.svg?react';
 import Avatar, { type AvatarColor } from '@/components/common/Avatar';
 import IconButton, { type IconButtonProps } from '@/components/common/IconButton';
+import Header from '@/components/layout/Header/Header';
 import HeaderSearch from '@/components/layout/Header/HeaderSearch';
 import SearchResultItem, { type SearchResult } from '@/components/layout/Header/SearchResultItem';
 
@@ -39,6 +40,12 @@ export default function TestPage() {
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
+      <section className="mb-16">
+        <h1 className="mb-4">Header</h1>
+        <div className="bg-gray-1 min-h-80 p-10">
+          <Header user={{ nickname: '김준', color: 'orange' }} hasUnreadNotification />
+        </div>
+      </section>
       <section className="mb-16">
         <h1 className="mb-4">Avatar</h1>
         <h2 className="mb-4">이미지 있음 / 로드 실패</h2>
