@@ -10,7 +10,16 @@
   --color-gray-4: #888787;
   --color-gray-5: #595959;
   --color-active-wrong: #e65b70;
+  --color-user-blue: #b1d8f3;
+  --color-user-pink: #f0bde1;
+  --color-user-yellow: #f6e69f;
+  --color-user-green: #b7e3ac;
+  --color-user-orange: #f5caa5;
+  --color-user-purple: #c9c0f2;
 
+  --text-body2-bold: 16px;
+  --text-body2-bold--line-height: 22px;
+  --text-body2-bold--font-weight: 700;
   --text-body3-regular: 14px;
   --text-body3-regular--line-height: 24px;
   --text-body3-regular--font-weight: 400;

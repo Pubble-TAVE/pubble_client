@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import heroImage from '@/assets/hero.png';
 import BellIcon from '@/assets/icons/bell.svg?react';
 import SettingsIcon from '@/assets/icons/settings.svg?react';
+import Avatar, { type AvatarColor } from '@/components/common/Avatar';
 import IconButton, { type IconButtonProps } from '@/components/common/IconButton';
 import HeaderSearch from '@/components/layout/Header/HeaderSearch';
 import SearchResultItem, { type SearchResult } from '@/components/layout/Header/SearchResultItem';
@@ -17,6 +19,19 @@ const states: { name: string; props: Pick<IconButtonProps, 'variant' | 'disabled
   { name: 'disabled', props: { disabled: true } },
 ];
 
+const avatarColors: AvatarColor[] = ['main', 'blue', 'pink', 'yellow', 'green', 'orange', 'purple'];
+
+const avatarNicknames = [
+  '나',
+  '김지후',
+  'Alex',
+  '아주아주긴닉네임입니다',
+  '  앞뒤공백  ',
+  '지후🐶',
+  '👨‍👩‍👧',
+  '🇰🇷',
+];
+
 const resultStates = ['default', 'hover'] as const;
 
 export default function TestPage() {
@@ -24,6 +39,38 @@ export default function TestPage() {
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
+      <section className="mb-16">
+        <h1 className="mb-4">Avatar</h1>
+        <h2 className="mb-4">이미지 있음 / 로드 실패</h2>
+        <ul className="mb-8 flex flex-wrap gap-8">
+          <li className="flex flex-col items-center gap-2">
+            <Avatar nickname="김지후" imageUrl={heroImage} />
+            <span>이미지 있음</span>
+          </li>
+          <li className="flex flex-col items-center gap-2">
+            <Avatar nickname="김지후" imageUrl="/not-found.png" color="blue" />
+            <span>로드 실패</span>
+          </li>
+        </ul>
+        <h2 className="mb-4">이미지 없음 (색상)</h2>
+        <ul className="mb-8 flex flex-wrap gap-8">
+          {avatarColors.map((color) => (
+            <li key={color} className="flex flex-col items-center gap-2">
+              <Avatar nickname="김지후" color={color} />
+              <span>{color}</span>
+            </li>
+          ))}
+        </ul>
+        <h2 className="mb-4">닉네임</h2>
+        <ul className="flex flex-wrap gap-8">
+          {avatarNicknames.map((nickname) => (
+            <li key={nickname} className="flex flex-col items-center gap-2">
+              <Avatar nickname={nickname} />
+              <span className="whitespace-pre">"{nickname}"</span>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="mb-16">
         <h1 className="mb-4">SearchResultItem</h1>
         <div className="flex flex-wrap gap-8">
