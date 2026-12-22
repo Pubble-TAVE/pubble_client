@@ -6,6 +6,8 @@ import Button from '@/components/common/Button';
 import Avatar, { type AvatarColor } from '@/components/common/Avatar';
 import Toggle from '@/components/common/Toggle';
 import IconButton, { type IconButtonProps } from '@/components/common/IconButton';
+import ProjectRow, { type ProjectRowProps } from '@/components/home/ProjectRow';
+import ProjectEmptyState from '@/components/home/ProjectEmptyState';
 import Header from '@/components/layout/Header/Header';
 import HeaderSearch from '@/components/layout/Header/HeaderSearch';
 import SearchResultItem, { type SearchResult } from '@/components/layout/Header/SearchResultItem';
@@ -45,12 +47,72 @@ const fixedStateClasses: Record<string, string> = {
   pressed: 'bg-main-1',
 };
 
+const projectRows: (Omit<ProjectRowProps, 'onClick'> & { label: string })[] = [
+  {
+    label: '뱃지 있음',
+    name: '러쉬 브랜드 소비자 인식 분석',
+    meetingCount: 2,
+    memberCount: 9,
+    unreadCount: 12,
+  },
+  {
+    label: '뱃지 0',
+    name: 'Pubble 프로젝트',
+    meetingCount: 0,
+    memberCount: 4,
+    unreadCount: 0,
+    color: 'blue',
+  },
+  { label: '뱃지 없음', name: '브랜드 리서치', meetingCount: 1, memberCount: 3, color: 'pink' },
+  {
+    label: '99개',
+    name: '중간 발표 준비',
+    meetingCount: 3,
+    memberCount: 6,
+    unreadCount: 99,
+    color: 'yellow',
+  },
+  {
+    label: '100개 이상',
+    name: '신제품 런칭 캠페인',
+    meetingCount: 5,
+    memberCount: 12,
+    unreadCount: 150,
+    color: 'green',
+  },
+  {
+    label: '이름이 긴 경우',
+    name: '2026년 상반기 러쉬 브랜드 소비자 인식 분석 및 신제품 런칭 캠페인 전략 수립을 위한 팀 프로젝트 회의록 정리',
+    meetingCount: 2,
+    memberCount: 9,
+    unreadCount: 3,
+    color: 'orange',
+  },
+  {
+    label: '이미지 있음',
+    name: '이미지 프로젝트',
+    meetingCount: 1,
+    memberCount: 2,
+    imageUrl: heroImage,
+  },
+  {
+    label: '이미지 로드 실패',
+    name: '로드 실패 프로젝트',
+    meetingCount: 1,
+    memberCount: 2,
+    imageUrl: '/not-found.png',
+    color: 'purple',
+  },
+];
+
 const resultStates = ['default', 'hover'] as const;
 
 export default function TestPage() {
   const [selected, setSelected] = useState<SearchResult | null>(null);
   const [isNotificationOn, setIsNotificationOn] = useState(true);
   const [isPublic, setIsPublic] = useState(false);
+  const [createClickCount, setCreateClickCount] = useState(0);
+  const [clickedProject, setClickedProject] = useState('없음');
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
@@ -75,6 +137,23 @@ export default function TestPage() {
             </ul>
           </div>
         ))}
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">ProjectRow</h1>
+        <p className="mb-4">클릭한 프로젝트: {clickedProject}</p>
+        <ul className="flex max-w-200 flex-col gap-5">
+          {projectRows.map(({ label, ...project }) => (
+            <li key={label} className="flex flex-col gap-2">
+              <span>{label}</span>
+              <ProjectRow {...project} onClick={() => setClickedProject(project.name)} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">ProjectEmptyState</h1>
+        <p className="mb-4">새 프로젝트 클릭: {createClickCount}회</p>
+        <ProjectEmptyState onCreateProject={() => setCreateClickCount((count) => count + 1)} />
       </section>
       <section className="mb-16">
         <h1 className="mb-4">Toggle</h1>

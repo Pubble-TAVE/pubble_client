@@ -2,6 +2,7 @@
   --font-sans: 'SUIT Variable', sans-serif;
 
   --color-main-1: #a0edea;
+  --color-main-2: #bff6f4;
   --color-main-4: #ebfffe;
   --color-secondary-1: #5c41fe;
   --color-gray-white: #ffffff;
@@ -18,6 +19,9 @@
   --color-user-orange: #f5caa5;
   --color-user-purple: #c9c0f2;
 
+  --text-heading-bold: 20px;
+  --text-heading-bold--line-height: 26px;
+  --text-heading-bold--font-weight: 700;
   --text-body2-bold: 16px;
   --text-body2-bold--line-height: 22px;
   --text-body2-bold--font-weight: 700;
@@ -30,6 +34,9 @@
   --text-caption1-regular: 12px;
   --text-caption1-regular--line-height: 18px;
   --text-caption1-regular--font-weight: 400;
+  --text-caption1-bold: 12px;
+  --text-caption1-bold--line-height: 18px;
+  --text-caption1-bold--font-weight: 700;
   --text-caption1-medium: 12px;
   --text-caption1-medium--line-height: 18px;
   --text-caption1-medium--font-weight: 500;
