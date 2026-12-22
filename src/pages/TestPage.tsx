@@ -2,7 +2,9 @@ import { useState } from 'react';
 import heroImage from '@/assets/hero.png';
 import BellIcon from '@/assets/icons/bell.svg?react';
 import SettingsIcon from '@/assets/icons/settings.svg?react';
+import Button from '@/components/common/Button';
 import Avatar, { type AvatarColor } from '@/components/common/Avatar';
+import Toggle from '@/components/common/Toggle';
 import IconButton, { type IconButtonProps } from '@/components/common/IconButton';
 import Header from '@/components/layout/Header/Header';
 import HeaderSearch from '@/components/layout/Header/HeaderSearch';
@@ -33,13 +35,69 @@ const avatarNicknames = [
   '🇰🇷',
 ];
 
+const buttonStates = [
+  { variant: 'primary', label: '새 프로젝트', states: ['default', 'hover', 'disabled'] },
+  { variant: 'secondary', label: '취소', states: ['default', 'hover', 'pressed', 'disabled'] },
+] as const;
+
+const fixedStateClasses: Record<string, string> = {
+  hover: 'bg-main-4',
+  pressed: 'bg-main-1',
+};
+
 const resultStates = ['default', 'hover'] as const;
 
 export default function TestPage() {
   const [selected, setSelected] = useState<SearchResult | null>(null);
+  const [isNotificationOn, setIsNotificationOn] = useState(true);
+  const [isPublic, setIsPublic] = useState(false);
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
+      <section className="mb-16">
+        <h1 className="mb-4">Button</h1>
+        {buttonStates.map(({ variant, label, states }) => (
+          <div key={variant} className="mb-8">
+            <h2 className="mb-4">{variant}</h2>
+            <ul className="flex flex-wrap gap-8">
+              {states.map((state) => (
+                <li key={state} className="flex flex-col items-center gap-2">
+                  <Button
+                    variant={variant}
+                    disabled={state === 'disabled'}
+                    className={fixedStateClasses[state]}
+                  >
+                    {label}
+                  </Button>
+                  <span>{state in fixedStateClasses ? `${state} (고정)` : state}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">Toggle</h1>
+        <ul className="flex flex-col gap-4">
+          <li className="flex items-center gap-3">
+            <Toggle
+              checked={isNotificationOn}
+              onChange={setIsNotificationOn}
+              aria-label="알림 받기"
+            />
+            <span>알림 받기: {isNotificationOn ? '켜짐' : '꺼짐'}</span>
+          </li>
+          <li className="flex items-center gap-3">
+            <Toggle checked={isPublic} onChange={setIsPublic} aria-label="프로젝트 공개" />
+            <span>프로젝트 공개: {isPublic ? '켜짐' : '꺼짐'}</span>
+          </li>
+          <li className="flex items-center gap-3">
+            <Toggle checked onChange={() => {}} disabled aria-label="비활성 켜짐" />
+            <Toggle checked={false} onChange={() => {}} disabled aria-label="비활성 꺼짐" />
+            <span>disabled (켜짐 / 꺼짐)</span>
+          </li>
+        </ul>
+      </section>
       <section className="mb-16">
         <h1 className="mb-4">Header</h1>
         <div className="bg-gray-1 min-h-80 p-10">
