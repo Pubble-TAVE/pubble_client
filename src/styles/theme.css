@@ -1,0 +1,38 @@
+@theme {
+  --font-sans: 'SUIT Variable', sans-serif;
+
+  --color-main-1: #a0edea;
+  --color-main-4: #ebfffe;
+  --color-secondary-1: #5c41fe;
+  --color-gray-white: #ffffff;
+  --color-gray-black: #101010;
+  --color-gray-1: #f6f6f6;
+  --color-gray-2: #dfdfdf;
+  --color-gray-4: #888787;
+  --color-gray-5: #595959;
+  --color-active-wrong: #e65b70;
+  --color-user-blue: #b1d8f3;
+  --color-user-pink: #f0bde1;
+  --color-user-yellow: #f6e69f;
+  --color-user-green: #b7e3ac;
+  --color-user-orange: #f5caa5;
+  --color-user-purple: #c9c0f2;
+
+  --text-body2-bold: 16px;
+  --text-body2-bold--line-height: 22px;
+  --text-body2-bold--font-weight: 700;
+  --text-body3-regular: 14px;
+  --text-body3-regular--line-height: 24px;
+  --text-body3-regular--font-weight: 400;
+  --text-body3-medium: 14px;
+  --text-body3-medium--line-height: 24px;
+  --text-body3-medium--font-weight: 500;
+  --text-caption1-regular: 12px;
+  --text-caption1-regular--line-height: 18px;
+  --text-caption1-regular--font-weight: 400;
+  --text-caption1-medium: 12px;
+  --text-caption1-medium--line-height: 18px;
+  --text-caption1-medium--font-weight: 500;
+
+  --shadow-card: 0 2px 8px 0 #1010100d;
+}
