@@ -94,10 +94,10 @@ export default function Calendar({
   }
 
   return (
-    <div className="flex min-h-[378px] w-full min-w-[342px] flex-col gap-[8px] rounded-[12px] border border-[#F6F6F6] bg-white p-[16px] shadow-[0_2px_8px_#1010100D]">
+    <div className="border-gray-1 bg-gray-white shadow-card flex min-h-[378px] w-full min-w-[342px] flex-col gap-[8px] rounded-[12px] border p-[16px]">
       {/* 연도 및 월 이동 */}
       <div className="flex w-full items-center justify-between">
-        <p className="text-[16px] leading-[22px] font-bold text-[#101010]">
+        <p className="text-gray-black text-[16px] leading-[22px] font-bold">
           {year}년 {month + 1}월
         </p>
 
@@ -107,7 +107,7 @@ export default function Calendar({
             aria-label="이전 달"
             disabled={previousDisabled}
             onClick={() => moveMonth(-1)}
-            className="flex size-[32px] cursor-pointer items-center justify-center p-[4px] text-[16px] leading-[22px] font-medium text-[#101010] disabled:cursor-default disabled:opacity-40"
+            className="text-gray-black flex size-[32px] cursor-pointer items-center justify-center p-[4px] text-[16px] leading-[22px] font-medium disabled:cursor-default disabled:opacity-40"
           >
             ‹
           </button>
@@ -117,7 +117,7 @@ export default function Calendar({
             aria-label="다음 달"
             disabled={nextDisabled}
             onClick={() => moveMonth(1)}
-            className="flex size-[32px] cursor-pointer items-center justify-center p-[4px] text-[16px] leading-[22px] font-medium text-[#101010] disabled:cursor-default disabled:opacity-40"
+            className="text-gray-black flex size-[32px] cursor-pointer items-center justify-center p-[4px] text-[16px] leading-[22px] font-medium disabled:cursor-default disabled:opacity-40"
           >
             ›
           </button>
@@ -130,7 +130,7 @@ export default function Calendar({
           <span
             key={weekday}
             className={`w-[44px] text-center text-[12px] leading-[18px] font-medium ${
-              index === 0 ? 'text-[#E65B70]' : index === 6 ? 'text-[#5C41FE]' : 'text-[#595959]'
+              index === 0 ? 'text-active-wrong' : index === 6 ? 'text-secondary-1' : 'text-gray-5'
             }`}
           >
             {weekday}
@@ -180,7 +180,7 @@ export default function Calendar({
                 <CalendarTaskDot color={project.color} />
               )}
 
-              <span className="text-[12px] leading-[18px] whitespace-nowrap text-[#595959]">
+              <span className="text-gray-5 text-[12px] leading-[18px] whitespace-nowrap">
                 {project.name}
               </span>
             </div>

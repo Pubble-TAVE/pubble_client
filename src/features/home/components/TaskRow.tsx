@@ -18,8 +18,8 @@ export default function TaskRow({
 }: TaskRowProps) {
   return (
     <div
-      className={`flex w-full shrink-0 items-center gap-[12px] rounded-[12px] px-[16px] py-[12px] shadow-[0_2px_8px_#1010100D] ${
-        checked ? 'border border-transparent bg-[#F6F6F6]' : 'border border-[#F6F6F6] bg-white'
+      className={`shadow-card flex w-full shrink-0 items-center gap-[12px] rounded-[12px] px-[16px] py-[12px] ${
+        checked ? 'bg-gray-1 border border-transparent' : 'border-gray-1 bg-gray-white border'
       }`}
     >
       <Checkbox checked={checked} onChange={onChange} />
@@ -31,7 +31,7 @@ export default function TaskRow({
       >
         <p
           className={`text-[14px] leading-[24px] font-bold break-words ${
-            checked ? 'text-[#888787]' : 'text-[#101010]'
+            checked ? 'text-gray-4' : 'text-gray-black'
           }`}
         >
           {title}
@@ -42,7 +42,7 @@ export default function TaskRow({
 
           <p
             className={`min-w-0 text-[12px] leading-[18px] break-words ${
-              checked ? 'text-[#888787]' : 'text-[#595959]'
+              checked ? 'text-gray-4' : 'text-gray-5'
             }`}
           >
             {detail}

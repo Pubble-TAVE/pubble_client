@@ -11,10 +11,10 @@ interface CalendarDayProps {
 }
 
 const stateStyles = {
-  default: 'bg-white text-[#101010]',
-  today: 'border border-[#A0EDEA] bg-[#EBFFFE] text-[#101010]',
-  selected: 'bg-[#A0EDEA] text-[#101010]',
-  disabled: 'bg-white text-[#BABABA]',
+  default: 'bg-gray-white text-gray-black',
+  today: 'border border-main-1 bg-main-4 text-gray-black',
+  selected: 'bg-main-1 text-gray-black',
+  disabled: 'bg-gray-white text-gray-3',
 };
 
 export default function CalendarDay({

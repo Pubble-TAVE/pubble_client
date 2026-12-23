@@ -18,10 +18,10 @@ export default function PrototypeInputField({
   const [isFocused, setIsFocused] = useState(false);
 
   const stateClass = isFocused
-    ? 'border-[#A0EDEA] bg-white'
+    ? 'border-main-1 bg-gray-white'
     : value
-      ? 'border-[#F6F6F6] bg-white'
-      : 'border-transparent bg-[#F6F6F6]';
+      ? 'border-gray-1 bg-gray-white'
+      : 'border-transparent bg-gray-1';
 
   return (
     <input
@@ -32,7 +32,7 @@ export default function PrototypeInputField({
       onChange={(event) => onChange(event.target.value)}
       onFocus={() => setIsFocused(true)}
       onBlur={() => setIsFocused(false)}
-      className={`min-h-[44px] w-full max-w-[430px] rounded-[12px] border p-[12px] text-[14px] leading-[24px] font-normal text-[#101010] outline-none placeholder:text-[#888787] ${stateClass}`}
+      className={`text-gray-black placeholder:text-gray-4 min-h-[44px] w-full max-w-[430px] rounded-[12px] border p-[12px] text-[14px] leading-[24px] font-normal outline-none ${stateClass}`}
     />
   );
 }

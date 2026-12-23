@@ -14,7 +14,7 @@ export default function Checkbox({ checked, onChange }: CheckboxProps) {
       aria-label="할 일 완료"
       onClick={() => onChange(!checked)}
       className={`flex size-[20px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] border ${
-        checked ? 'border-[#A0EDEA] bg-[#A0EDEA]' : 'border-[#BABABA] bg-white'
+        checked ? 'border-main-1 bg-main-1' : 'border-gray-3 bg-gray-white'
       }`}
     >
       {checked && <img src={checkIcon} alt="" className="size-[14px]" />}
