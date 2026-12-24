@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import type { ProjectColor } from '@/types/project';
 import { cn } from '@/shared/utils/cn';
 
-const colorClasses = {
+const colorClasses: Record<ProjectColor, string> = {
   main: 'bg-main-2',
   blue: 'bg-user-blue',
   pink: 'bg-user-pink',
@@ -9,13 +10,12 @@ const colorClasses = {
   green: 'bg-user-green',
   orange: 'bg-user-orange',
   purple: 'bg-user-purple',
+  red: 'bg-user-red',
 };
-
-export type ProjectMarkColor = keyof typeof colorClasses;
 
 export interface ProjectMarkProps {
   imageUrl?: string;
-  color?: ProjectMarkColor;
+  color?: ProjectColor;
   className?: string;
 }
 

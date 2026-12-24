@@ -1,12 +1,7 @@
-import ProjectMark, { type ProjectMarkColor } from '@/components/home/ProjectMark';
+import ProjectMark from '@/components/home/ProjectMark';
+import type { Project } from '@/types/project';
 
-export interface ProjectRowProps {
-  name: string;
-  imageUrl?: string;
-  color?: ProjectMarkColor;
-  meetingCount: number;
-  memberCount: number;
-  unreadCount?: number;
+export interface ProjectRowProps extends Omit<Project, 'id'> {
   onClick: () => void;
 }
 

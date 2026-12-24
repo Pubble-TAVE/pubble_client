@@ -9,6 +9,7 @@
   --color-gray-black: #101010;
   --color-gray-1: #f6f6f6;
   --color-gray-2: #dfdfdf;
+  --color-gray-3: #bababa;
   --color-gray-4: #888787;
   --color-gray-5: #595959;
   --color-active-wrong: #e65b70;
@@ -18,6 +19,7 @@
   --color-user-green: #b7e3ac;
   --color-user-orange: #f5caa5;
   --color-user-purple: #c9c0f2;
+  --color-user-red: #f3b8be;
 
   --text-heading-bold: 20px;
   --text-heading-bold--line-height: 26px;

@@ -6,10 +6,12 @@ import Button from '@/components/common/Button';
 import Avatar, { type AvatarColor } from '@/components/common/Avatar';
 import Toggle from '@/components/common/Toggle';
 import IconButton, { type IconButtonProps } from '@/components/common/IconButton';
+import ProjectBoard from '@/components/home/ProjectBoard';
 import ProjectRow, { type ProjectRowProps } from '@/components/home/ProjectRow';
 import ProjectEmptyState from '@/components/home/ProjectEmptyState';
 import Header from '@/components/layout/Header/Header';
 import HeaderSearch from '@/components/layout/Header/HeaderSearch';
+import { projects } from '@/mocks/projects';
 import SearchResultItem, { type SearchResult } from '@/components/layout/Header/SearchResultItem';
 
 const icons = [
@@ -113,6 +115,7 @@ export default function TestPage() {
   const [isPublic, setIsPublic] = useState(false);
   const [createClickCount, setCreateClickCount] = useState(0);
   const [clickedProject, setClickedProject] = useState('없음');
+  const [boardAction, setBoardAction] = useState('없음');
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
@@ -137,6 +140,26 @@ export default function TestPage() {
             </ul>
           </div>
         ))}
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">ProjectBoard</h1>
+        <p className="mb-4">마지막 동작: {boardAction}</p>
+        <div className="bg-gray-1 grid grid-cols-2 gap-6 p-6">
+          {[[], projects].map((list) => (
+            <div key={list.length} className="flex h-140 flex-col gap-2">
+              <span className="text-gray-black">{list.length ? '프로젝트 있음' : '빈 상태'}</span>
+              <div className="min-h-0 flex-1">
+                <ProjectBoard
+                  projects={list}
+                  onCreateProject={() => setBoardAction('새 프로젝트')}
+                  onSelectProject={(id) =>
+                    setBoardAction(`프로젝트 선택: ${projects.find((p) => p.id === id)?.name}`)
+                  }
+                />
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
       <section className="mb-16">
         <h1 className="mb-4">ProjectRow</h1>
