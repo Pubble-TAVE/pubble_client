@@ -6,3 +6,24 @@
   /* 디자이너에게 받은 토큰으로 교체합니다 */
   --color-primary: #3b82f6;
 }
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: --spacing(1);
+  }
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+  &::-webkit-scrollbar-track {
+    border-radius: var(--radius-xs);
+    background-color: var(--color-gray-1);
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-xs);
+    background-color: var(--color-gray-3);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray-3) var(--color-gray-1);
+  }
+}
