@@ -7,6 +7,9 @@ import IconButton, { type IconButtonProps } from '@/components/common/IconButton
 import Header from '@/components/layout/Header/Header';
 import HeaderSearch from '@/components/layout/Header/HeaderSearch';
 import SearchResultItem, { type SearchResult } from '@/components/layout/Header/SearchResultItem';
+import NotificationItem, {
+  type NotificationType,
+} from '@/features/home/components/NotificationItem';
 
 const icons = [
   { name: 'settings', label: '설정', icon: SettingsIcon },
@@ -35,8 +38,21 @@ const avatarNicknames = [
 
 const resultStates = ['default', 'hover'] as const;
 
+const notificationSamples = [
+  { type: 'agreement', projectName: '러쉬 브랜드 소비자 인식 분석', projectColor: 'blue' },
+  { type: 'disagreement', projectName: '브랜드 리뉴얼', projectColor: 'pink' },
+  { type: 'newOpinion', projectName: '토익 스터디', projectColor: 'yellow' },
+  { type: 'needsReview', projectName: '러쉬 브랜드 소비자 인식 분석', projectColor: 'blue' },
+  { type: 'projectInvite', projectName: '브랜드 리뉴얼', projectColor: 'pink' },
+  { type: 'meetingCreated', projectName: '토익 스터디', projectColor: 'yellow' },
+  { type: 'meetingEnded', projectName: '러쉬 브랜드 소비자 인식 분석', projectColor: 'blue' },
+  { type: 'poll', projectName: '브랜드 리뉴얼', projectColor: 'pink' },
+  { type: 'task', projectName: '토익 스터디', projectColor: 'yellow' },
+] as const;
+
 export default function TestPage() {
   const [selected, setSelected] = useState<SearchResult | null>(null);
+  const [readNotifications, setReadNotifications] = useState<NotificationType[]>([]);
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
@@ -125,6 +141,33 @@ export default function TestPage() {
           </section>
         )),
       )}
+      <section className="mt-16">
+        <h1 className="mb-6">NotificationItem</h1>
+
+        <div className="flex gap-8 overflow-x-auto">
+          <div className="flex shrink-0 flex-col gap-4">
+            <h2>Unread</h2>
+
+            {notificationSamples.map((item) => (
+              <NotificationItem
+                key={item.type}
+                {...item}
+                time="방금 전"
+                isRead={readNotifications.includes(item.type)}
+                onRead={() => setReadNotifications((prev) => [...prev, item.type])}
+              />
+            ))}
+          </div>
+
+          <div className="flex shrink-0 flex-col gap-4">
+            <h2>Read</h2>
+
+            {notificationSamples.map((item) => (
+              <NotificationItem key={item.type} {...item} time="방금 전" isRead={true} />
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
