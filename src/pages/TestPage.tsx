@@ -2,10 +2,16 @@ import { useState } from 'react';
 import heroImage from '@/assets/hero.png';
 import BellIcon from '@/assets/icons/bell.svg?react';
 import SettingsIcon from '@/assets/icons/settings.svg?react';
+import Button from '@/components/common/Button';
 import Avatar, { type AvatarColor } from '@/components/common/Avatar';
+import Toggle from '@/components/common/Toggle';
 import IconButton, { type IconButtonProps } from '@/components/common/IconButton';
+import ProjectBoard from '@/components/home/ProjectBoard';
+import ProjectRow, { type ProjectRowProps } from '@/components/home/ProjectRow';
+import ProjectEmptyState from '@/components/home/ProjectEmptyState';
 import Header from '@/components/layout/Header/Header';
 import HeaderSearch from '@/components/layout/Header/HeaderSearch';
+import { projects } from '@/mocks/projects';
 import SearchResultItem, { type SearchResult } from '@/components/layout/Header/SearchResultItem';
 
 const icons = [
@@ -33,13 +39,167 @@ const avatarNicknames = [
   '🇰🇷',
 ];
 
+const buttonStates = [
+  { variant: 'primary', label: '새 프로젝트', states: ['default', 'hover', 'disabled'] },
+  { variant: 'secondary', label: '취소', states: ['default', 'hover', 'pressed', 'disabled'] },
+] as const;
+
+const fixedStateClasses: Record<string, string> = {
+  hover: 'bg-main-4',
+  pressed: 'bg-main-1',
+};
+
+const projectRows: (Omit<ProjectRowProps, 'onClick'> & { label: string })[] = [
+  {
+    label: '뱃지 있음',
+    name: '러쉬 브랜드 소비자 인식 분석',
+    meetingCount: 2,
+    memberCount: 9,
+    unreadCount: 12,
+  },
+  {
+    label: '뱃지 0',
+    name: 'Pubble 프로젝트',
+    meetingCount: 0,
+    memberCount: 4,
+    unreadCount: 0,
+    color: 'blue',
+  },
+  { label: '뱃지 없음', name: '브랜드 리서치', meetingCount: 1, memberCount: 3, color: 'pink' },
+  {
+    label: '99개',
+    name: '중간 발표 준비',
+    meetingCount: 3,
+    memberCount: 6,
+    unreadCount: 99,
+    color: 'yellow',
+  },
+  {
+    label: '100개 이상',
+    name: '신제품 런칭 캠페인',
+    meetingCount: 5,
+    memberCount: 12,
+    unreadCount: 150,
+    color: 'green',
+  },
+  {
+    label: '이름이 긴 경우',
+    name: '2026년 상반기 러쉬 브랜드 소비자 인식 분석 및 신제품 런칭 캠페인 전략 수립을 위한 팀 프로젝트 회의록 정리',
+    meetingCount: 2,
+    memberCount: 9,
+    unreadCount: 3,
+    color: 'orange',
+  },
+  {
+    label: '이미지 있음',
+    name: '이미지 프로젝트',
+    meetingCount: 1,
+    memberCount: 2,
+    imageUrl: heroImage,
+  },
+  {
+    label: '이미지 로드 실패',
+    name: '로드 실패 프로젝트',
+    meetingCount: 1,
+    memberCount: 2,
+    imageUrl: '/not-found.png',
+    color: 'purple',
+  },
+];
+
 const resultStates = ['default', 'hover'] as const;
 
 export default function TestPage() {
   const [selected, setSelected] = useState<SearchResult | null>(null);
+  const [isNotificationOn, setIsNotificationOn] = useState(true);
+  const [isPublic, setIsPublic] = useState(false);
+  const [createClickCount, setCreateClickCount] = useState(0);
+  const [clickedProject, setClickedProject] = useState('없음');
+  const [boardAction, setBoardAction] = useState('없음');
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
+      <section className="mb-16">
+        <h1 className="mb-4">Button</h1>
+        {buttonStates.map(({ variant, label, states }) => (
+          <div key={variant} className="mb-8">
+            <h2 className="mb-4">{variant}</h2>
+            <ul className="flex flex-wrap gap-8">
+              {states.map((state) => (
+                <li key={state} className="flex flex-col items-center gap-2">
+                  <Button
+                    variant={variant}
+                    disabled={state === 'disabled'}
+                    className={fixedStateClasses[state]}
+                  >
+                    {label}
+                  </Button>
+                  <span>{state in fixedStateClasses ? `${state} (고정)` : state}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">ProjectBoard</h1>
+        <p className="mb-4">마지막 동작: {boardAction}</p>
+        <div className="bg-gray-1 grid grid-cols-2 gap-6 p-6">
+          {[[], projects].map((list) => (
+            <div key={list.length} className="flex h-140 flex-col gap-2">
+              <span className="text-gray-black">{list.length ? '프로젝트 있음' : '빈 상태'}</span>
+              <div className="min-h-0 flex-1">
+                <ProjectBoard
+                  projects={list}
+                  onCreateProject={() => setBoardAction('새 프로젝트')}
+                  onSelectProject={(id) =>
+                    setBoardAction(`프로젝트 선택: ${projects.find((p) => p.id === id)?.name}`)
+                  }
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">ProjectRow</h1>
+        <p className="mb-4">클릭한 프로젝트: {clickedProject}</p>
+        <ul className="flex max-w-200 flex-col gap-5">
+          {projectRows.map(({ label, ...project }) => (
+            <li key={label} className="flex flex-col gap-2">
+              <span>{label}</span>
+              <ProjectRow {...project} onClick={() => setClickedProject(project.name)} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">ProjectEmptyState</h1>
+        <p className="mb-4">새 프로젝트 클릭: {createClickCount}회</p>
+        <ProjectEmptyState onCreateProject={() => setCreateClickCount((count) => count + 1)} />
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">Toggle</h1>
+        <ul className="flex flex-col gap-4">
+          <li className="flex items-center gap-3">
+            <Toggle
+              checked={isNotificationOn}
+              onChange={setIsNotificationOn}
+              aria-label="알림 받기"
+            />
+            <span>알림 받기: {isNotificationOn ? '켜짐' : '꺼짐'}</span>
+          </li>
+          <li className="flex items-center gap-3">
+            <Toggle checked={isPublic} onChange={setIsPublic} aria-label="프로젝트 공개" />
+            <span>프로젝트 공개: {isPublic ? '켜짐' : '꺼짐'}</span>
+          </li>
+          <li className="flex items-center gap-3">
+            <Toggle checked onChange={() => {}} disabled aria-label="비활성 켜짐" />
+            <Toggle checked={false} onChange={() => {}} disabled aria-label="비활성 꺼짐" />
+            <span>disabled (켜짐 / 꺼짐)</span>
+          </li>
+        </ul>
+      </section>
       <section className="mb-16">
         <h1 className="mb-4">Header</h1>
         <div className="bg-gray-1 min-h-80 p-10">
