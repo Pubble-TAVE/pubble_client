@@ -1,0 +1,56 @@
+import type { Project } from '@/types/project';
+
+export const projects: Project[] = [
+  {
+    id: 1,
+    name: '러쉬 브랜드 리서치팀',
+    color: 'red',
+    meetingCount: 2,
+    memberCount: 9,
+    unreadCount: 12,
+  },
+  {
+    id: 2,
+    name: '브랜드 디자인',
+    color: 'purple',
+    meetingCount: 1,
+    memberCount: 4,
+    unreadCount: 5,
+  },
+  { id: 3, name: '사업개발', color: 'green', meetingCount: 1, memberCount: 5 },
+  { id: 4, name: '마케팅 기획', color: 'blue', meetingCount: 3, memberCount: 7, unreadCount: 6 },
+  {
+    id: 5,
+    name: '서포터즈 콘텐츠 운영',
+    color: 'yellow',
+    meetingCount: 1,
+    memberCount: 5,
+    unreadCount: 1,
+  },
+  { id: 6, name: '신제품 출시 프로젝트', color: 'orange', meetingCount: 4, memberCount: 12 },
+  {
+    id: 7,
+    name: 'UX/UI 개선 프로젝트',
+    color: 'main',
+    meetingCount: 1,
+    memberCount: 3,
+    unreadCount: 3,
+  },
+  {
+    id: 8,
+    name: '스타트업 창업팀',
+    color: 'pink',
+    meetingCount: 0,
+    memberCount: 2,
+    unreadCount: 0,
+  },
+  {
+    id: 9,
+    name: 'IR 프로젝트',
+    color: 'yellow',
+    meetingCount: 2,
+    memberCount: 6,
+    unreadCount: 128,
+  },
+  { id: 10, name: '영업 전략팀', color: 'blue', meetingCount: 1, memberCount: 5, unreadCount: 12 },
+];
