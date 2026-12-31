@@ -1,5 +1,5 @@
-import ProjectMark from '@/components/home/ProjectMark';
-import type { Project } from '@/types/project';
+import ProjectMark from '@/features/home/components/ProjectMark';
+import type { Project } from '@/features/home/types';
 
 export interface ProjectRowProps extends Omit<Project, 'id'> {
   onClick: () => void;

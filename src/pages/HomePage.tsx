@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
-import ProjectBoard from '@/components/home/ProjectBoard';
-import Header from '@/components/layout/Header/Header';
+import ProjectBoard from '@/features/home/components/ProjectBoard';
+import Header from '@/app/layouts/Header/Header';
 import CalendarAndTasks from '@/features/home/components/CalendarAndTasks';
 import { projects as mockProjects } from '@/mocks/projects';
 

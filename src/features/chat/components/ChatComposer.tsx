@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import ChevronUpIcon from '@/assets/icons/chevron-up.svg?react';
 import keycapSlash from '@/assets/icons/keycap-slash.svg';
-import Button from '@/components/common/Button';
+import Button from '@/shared/components/Button';
 import CloseButton from '@/features/chat/components/CloseButton';
 import ComposerAttachments from '@/features/chat/components/ComposerAttachments';
 import ReplyQuote from '@/features/chat/components/ReplyQuote';

@@ -1,4 +1,4 @@
-import type { SearchResult } from '@/components/layout/Header/SearchResultItem';
+import type { SearchResult } from '@/app/layouts/Header/SearchResultItem';
 
 export const searchResults: SearchResult[] = [
   { id: 1, title: '러쉬 브랜드 소비자 인식 분석', category: '프로젝트' },

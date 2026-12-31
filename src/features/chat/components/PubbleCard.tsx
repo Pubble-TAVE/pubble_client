@@ -1,5 +1,5 @@
 import ChevronRightIcon from '@/assets/icons/chevron-right.svg?react';
-import Button from '@/components/common/Button';
+import Button from '@/shared/components/Button';
 import PubbleCategoryChip from '@/features/chat/components/PubbleCategoryChip';
 import PubbleMessage from '@/features/chat/components/PubbleMessage';
 import type { PubbleActionType, PubbleCardData } from '@/features/chat/types';

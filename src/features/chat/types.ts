@@ -1,5 +1,5 @@
-import type { ButtonVariant } from '@/components/common/Button';
-import type { AvatarColor } from '@/components/common/Avatar';
+import type { ButtonVariant } from '@/shared/components/Button';
+import type { AvatarColor } from '@/shared/components/Avatar';
 
 export interface MessageSender {
   nickname: string;

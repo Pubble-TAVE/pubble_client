@@ -1,5 +1,5 @@
 import SparkleIcon from '@/assets/icons/sparkle.svg?react';
-import Avatar from '@/components/common/Avatar';
+import Avatar from '@/shared/components/Avatar';
 import PubbleMessage from '@/features/chat/components/PubbleMessage';
 import type { MessageSender, SummaryTimelineItem } from '@/features/chat/types';
 import { cn } from '@/shared/utils/cn';
