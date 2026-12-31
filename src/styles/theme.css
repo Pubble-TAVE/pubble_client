@@ -3,8 +3,13 @@
 
   --color-main-1: #a0edea;
   --color-main-2: #bff6f4;
+  --color-main-3: #ddfffd;
   --color-main-4: #ebfffe;
+  --color-main-5: #f7fffe;
   --color-secondary-1: #5c41fe;
+  --color-secondary-2: #8483fa;
+  --color-secondary-4: #dfd6ff;
+  --color-secondary-5: #f9f6ff;
   --color-gray-white: #ffffff;
   --color-gray-black: #101010;
   --color-gray-0: #fcfcfc;
@@ -13,6 +18,9 @@
   --color-gray-3: #bababa;
   --color-gray-4: #888787;
   --color-gray-5: #595959;
+  --color-active-active: #48a9df;
+  --color-active-right: #52c78e;
+  --color-active-warning: #f2d35c;
   --color-active-wrong: #e65b70;
   --color-user-blue: #b1d8f3;
   --color-user-pink: #f0bde1;
@@ -21,6 +29,13 @@
   --color-user-orange: #f5caa5;
   --color-user-purple: #c9c0f2;
   --color-user-red: #f3b8be;
+  --color-user-background-red: #fcedef;
+  --color-user-background-pink: #fbeef7;
+  --color-user-background-green: #edf8ea;
+  --color-user-background-blue: #edf5fc;
+  --color-user-background-yellow: #fdf9e7;
+  --color-user-background-orange: #fdf2e8;
+  --color-user-background-purple: #f2effb;
 
   --text-heading-bold: 20px;
   --text-heading-bold--line-height: 26px;
@@ -34,6 +49,12 @@
   --text-body3-medium: 14px;
   --text-body3-medium--line-height: 24px;
   --text-body3-medium--font-weight: 500;
+  --text-body3-bold: 14px;
+  --text-body3-bold--line-height: 24px;
+  --text-body3-bold--font-weight: 700;
+  --text-summary-regular: 13px;
+  --text-summary-regular--line-height: 20px;
+  --text-summary-regular--font-weight: 400;
   --text-caption1-regular: 12px;
   --text-caption1-regular--line-height: 18px;
   --text-caption1-regular--font-weight: 400;
@@ -43,6 +64,25 @@
   --text-caption1-medium: 12px;
   --text-caption1-medium--line-height: 18px;
   --text-caption1-medium--font-weight: 500;
+  --text-caption2-regular: 10px;
+  --text-caption2-regular--line-height: 16px;
+  --text-caption2-regular--font-weight: 400;
+  --text-caption2-medium: 10px;
+  --text-caption2-medium--line-height: 16px;
+  --text-caption2-medium--font-weight: 500;
+  --text-caption2-bold: 10px;
+  --text-caption2-bold--line-height: 16px;
+  --text-caption2-bold--font-weight: 700;
+
+  --radius-badge: 10px;
+  --radius-summary: 20px;
+  --radius-summary-icon: 7px;
+  --border-width-selected: 1.5px;
 
   --shadow-card: 0 2px 8px 0 #1010100d;
+  --shadow-menu: 0 2px 6px 0 #0000000a, 0 12px 32px 0 #0f0f1a1f;
+  --shadow-dropdown: 0 12px 32px 0 #0f0f1a1f;
+  --shadow-call: 0 8px 20px 0 #0d0a2638;
+  --shadow-call-cooldown: 0 8px 20px 0 #59595947;
+  --shadow-label: 0 4px 12px 0 #0000000f;
 }
