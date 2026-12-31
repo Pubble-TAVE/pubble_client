@@ -33,6 +33,9 @@ import { pubbleCards } from '@/mocks/pubbleCards';
 import { pubbleSummary } from '@/mocks/pubbleSummary';
 import { reminders } from '@/mocks/reminders';
 import SearchResultItem, { type SearchResult } from '@/components/layout/Header/SearchResultItem';
+import NotificationItem, {
+  type NotificationType,
+} from '@/features/home/components/NotificationItem';
 
 const icons = [
   { name: 'settings', label: '설정', icon: SettingsIcon },
@@ -138,6 +141,17 @@ const projectRows: (Omit<ProjectRowProps, 'onClick'> & { label: string })[] = [
 
 const resultStates = ['default', 'hover'] as const;
 
+const notificationSamples = [
+  { type: 'agreement', projectName: '러쉬 브랜드 소비자 인식 분석', projectColor: 'blue' },
+  { type: 'disagreement', projectName: '브랜드 리뉴얼', projectColor: 'pink' },
+  { type: 'newOpinion', projectName: '토익 스터디', projectColor: 'yellow' },
+  { type: 'needsReview', projectName: '러쉬 브랜드 소비자 인식 분석', projectColor: 'blue' },
+  { type: 'projectInvite', projectName: '브랜드 리뉴얼', projectColor: 'pink' },
+  { type: 'meetingCreated', projectName: '토익 스터디', projectColor: 'yellow' },
+  { type: 'meetingEnded', projectName: '러쉬 브랜드 소비자 인식 분석', projectColor: 'blue' },
+  { type: 'poll', projectName: '브랜드 리뉴얼', projectColor: 'pink' },
+  { type: 'task', projectName: '토익 스터디', projectColor: 'yellow' },
+] as const;
 const replyQuotes = [
   { label: '짧은 내용', content: '회의 진행자 역할이 중요하다고 생각해요.' },
   {
@@ -226,6 +240,7 @@ const replyQuoteWidths = [
 
 export default function TestPage() {
   const [selected, setSelected] = useState<SearchResult | null>(null);
+  const [readNotifications, setReadNotifications] = useState<NotificationType[]>([]);
   const [isNotificationOn, setIsNotificationOn] = useState(true);
   const [isPublic, setIsPublic] = useState(false);
   const [createClickCount, setCreateClickCount] = useState(0);
@@ -636,6 +651,33 @@ export default function TestPage() {
           </section>
         )),
       )}
+      <section className="mt-16">
+        <h1 className="mb-6">NotificationItem</h1>
+
+        <div className="flex gap-8 overflow-x-auto">
+          <div className="flex shrink-0 flex-col gap-4">
+            <h2>Unread</h2>
+
+            {notificationSamples.map((item) => (
+              <NotificationItem
+                key={item.type}
+                {...item}
+                time="방금 전"
+                isRead={readNotifications.includes(item.type)}
+                onRead={() => setReadNotifications((prev) => [...prev, item.type])}
+              />
+            ))}
+          </div>
+
+          <div className="flex shrink-0 flex-col gap-4">
+            <h2>Read</h2>
+
+            {notificationSamples.map((item) => (
+              <NotificationItem key={item.type} {...item} time="방금 전" isRead={true} />
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
