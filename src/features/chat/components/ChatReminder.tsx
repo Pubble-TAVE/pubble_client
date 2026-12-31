@@ -1,4 +1,4 @@
-import Button from '@/components/common/Button';
+import Button from '@/shared/components/Button';
 import CloseButton from '@/features/chat/components/CloseButton';
 import type { ReminderType } from '@/features/chat/types';
 

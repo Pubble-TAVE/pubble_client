@@ -17,13 +17,18 @@
 
 ## 폴더
 
-- `src/components/common/`: 공용 컴포넌트 (README의 `src/shared/components/` 대신 여기에 둔다)
-- `src/components/layout/`: 레이아웃 컴포넌트
-- `src/app/`: 라우터(`router.tsx`), 프로바이더
+- `src/app/layouts/`: 공통 레이아웃 (헤더, 사이드바 등)
+- `src/app/router.tsx`: 라우트 정의
+- `src/app/providers.tsx`: 프로바이더
 - `src/pages/`: 라우트 단위 페이지, 조립만 담당
-- `src/features/`: 기능별 묶음
-- `src/shared/`: 공용 훅, 유틸, 타입, 라이브러리 설정
-- `src/assets/icons/`: SVG 아이콘
+- `src/features/`: 기능별 묶음 (`src/features/기능명/components/` 등). 한 기능에서만 쓰는 컴포넌트, 훅, 타입은 여기에 둔다
+- `src/shared/components/`: 공용 UI
+- `src/shared/hooks/`: 공용 훅
+- `src/shared/lib/`: 라이브러리 설정
+- `src/shared/utils/`: 공용 함수
+- `src/shared/types/`: 여러 기능에서 쓰는 타입
+- `src/mocks/`: MSW 핸들러와 목 데이터
+- `src/assets/`: 아이콘(`src/assets/icons/`의 SVG), 이미지
 - `src/styles/theme.css`: 디자인 토큰
 
 import는 `@/` 별칭(`src/`)을 사용한다.

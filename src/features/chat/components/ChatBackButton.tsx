@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import ChevronLeftIcon from '@/assets/icons/chevron-left.svg?react';
-import Button from '@/components/common/Button';
+import Button from '@/shared/components/Button';
 
 export default function ChatBackButton() {
   const navigate = useNavigate();

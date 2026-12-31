@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ProjectColor } from '@/types/project';
+import type { ProjectColor } from '@/features/home/types';
 import { cn } from '@/shared/utils/cn';
 
 const colorClasses: Record<ProjectColor, string> = {

@@ -1,7 +1,7 @@
-import Button from '@/components/common/Button';
-import ProjectEmptyState from '@/components/home/ProjectEmptyState';
-import ProjectRow from '@/components/home/ProjectRow';
-import type { Project } from '@/types/project';
+import Button from '@/shared/components/Button';
+import ProjectEmptyState from '@/features/home/components/ProjectEmptyState';
+import ProjectRow from '@/features/home/components/ProjectRow';
+import type { Project } from '@/features/home/types';
 
 interface ProjectBoardProps {
   projects: Project[];

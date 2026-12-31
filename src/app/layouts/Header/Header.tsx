@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import logo from '@/assets/logo.svg';
 import BellIcon from '@/assets/icons/bell.svg?react';
 import SettingsIcon from '@/assets/icons/settings.svg?react';
-import Avatar, { type AvatarColor } from '@/components/common/Avatar';
-import IconButton from '@/components/common/IconButton';
-import HeaderSearch from '@/components/layout/Header/HeaderSearch';
-import type { SearchResult } from '@/components/layout/Header/SearchResultItem';
+import Avatar, { type AvatarColor } from '@/shared/components/Avatar';
+import IconButton from '@/shared/components/IconButton';
+import HeaderSearch from '@/app/layouts/Header/HeaderSearch';
+import type { SearchResult } from '@/app/layouts/Header/SearchResultItem';
 
 interface HeaderUser {
   nickname: string;

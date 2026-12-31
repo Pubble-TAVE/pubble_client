@@ -1,5 +1,5 @@
 import ReplyIcon from '@/assets/icons/reply.svg?react';
-import Avatar from '@/components/common/Avatar';
+import Avatar from '@/shared/components/Avatar';
 import MessageBubble from '@/features/chat/components/MessageBubble';
 import type { Message } from '@/features/chat/types';
 import { formatTime } from '@/features/chat/utils/time';

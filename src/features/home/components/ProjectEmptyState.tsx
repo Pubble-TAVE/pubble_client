@@ -1,4 +1,4 @@
-import Button from '@/components/common/Button';
+import Button from '@/shared/components/Button';
 
 interface ProjectEmptyStateProps {
   onCreateProject: () => void;

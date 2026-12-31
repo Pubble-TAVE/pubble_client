@@ -1,5 +1,5 @@
 import { useId, useState, type KeyboardEvent } from 'react';
-import SearchResultItem, { type SearchResult } from '@/components/layout/Header/SearchResultItem';
+import SearchResultItem, { type SearchResult } from '@/app/layouts/Header/SearchResultItem';
 import { searchResults } from '@/mocks/searchResults';
 import { cn } from '@/shared/utils/cn';
 
