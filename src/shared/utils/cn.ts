@@ -3,6 +3,9 @@ import { extendTailwindMerge } from 'tailwind-merge';
 
 const twMerge = extendTailwindMerge({
   extend: {
+    classGroups: {
+      'border-w': ['border-selected'],
+    },
     theme: {
       text: [
         'heading-bold',
@@ -11,11 +14,25 @@ const twMerge = extendTailwindMerge({
         'body3-regular',
         'body3-medium',
         'body3-bold',
+        'summary-regular',
         'caption1-regular',
         'caption1-medium',
         'caption1-bold',
+        'caption2-regular',
+        'caption2-medium',
+        'caption2-bold',
       ],
-      shadow: ['card', 'dashboard', 'agenda-dropdown'],
+      radius: ['badge', 'summary', 'summary-icon'],
+      shadow: [
+        'card',
+        'menu',
+        'dropdown',
+        'call',
+        'call-cooldown',
+        'label',
+        'dashboard',
+        'agenda-dropdown',
+      ],
     },
   },
 });

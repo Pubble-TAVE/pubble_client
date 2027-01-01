@@ -73,7 +73,7 @@ export default function PollCard({
           <span
             className={cn(
               'inline-flex items-center gap-[5px] rounded-full py-[3px] pr-[9px] pl-2 text-[11px] leading-[13px] font-bold',
-              isClosed ? 'bg-gray-1 text-gray-4' : 'bg-poll-badge text-secondary-1',
+              isClosed ? 'bg-gray-1 text-gray-4' : 'bg-user-background-purple text-secondary-1',
             )}
           >
             <span
