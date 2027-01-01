@@ -36,6 +36,13 @@ import SearchResultItem, { type SearchResult } from '@/components/layout/Header/
 import NotificationItem, {
   type NotificationType,
 } from '@/features/home/components/NotificationItem';
+import PollOptionInput from '@/features/chat/components/PollOptionInput';
+import PollDeleteButton from '@/features/chat/components/PollDeleteButton';
+import PollOptionList, { type PollOptionValue } from '@/features/chat/components/PollOptionList';
+import PollTimeItem from '@/features/chat/components/PollTimeItem';
+import PollTimePicker, { type PollTimeValue } from '@/features/chat/components/PollTimePicker';
+import PollDeadlineField from '@/features/chat/components/PollDeadlineField';
+import NewPollForm, { type NewPollValue } from '@/features/chat/components/NewPollForm';
 
 const icons = [
   { name: 'settings', label: '설정', icon: SettingsIcon },
@@ -238,6 +245,68 @@ const replyQuoteWidths = [
   { name: '넓은 부모', className: 'w-full max-w-200' },
 ];
 
+const pollOptionInputStates = [
+  { name: 'default', value: '', error: false, className: '' },
+  { name: 'filled', value: '브랜드 스토리', error: false, className: '' },
+  {
+    name: 'focus (고정)',
+    value: '브랜드 스토리',
+    error: false,
+    className: 'border border-main-1 bg-gray-white',
+  },
+  { name: 'error', value: '', error: true, className: '' },
+];
+
+const pollDeleteButtonStates = [
+  { name: 'default', disabled: false, className: '' },
+  { name: 'hover (고정)', disabled: false, className: 'bg-gray-2' },
+  { name: 'disabled', disabled: true, className: '' },
+];
+
+const pollOptionLabels = [
+  '브랜드 스토리',
+  '서비스 소개',
+  '사용자 인터뷰',
+  '프로젝트 방향',
+  '디자인 콘셉트',
+  '기능 개선',
+  '일정 조율',
+  '자료 조사',
+  '회의 진행',
+  '기타 의견',
+];
+
+const pollOptionCounts = Array.from({ length: 9 }, (_, index) => index + 2);
+
+const pollTimeItemStates = [
+  { name: 'default', selected: false },
+  { name: 'selected', selected: true },
+];
+
+const pollTimeSample: PollTimeValue = {
+  period: '오후',
+  hour: 3,
+  minute: 30,
+};
+
+const newPollQuestion = '러쉬의 가장 큰 강점은 무엇인가?';
+
+const newPollEmpty: NewPollValue = {
+  question: '',
+  options: [
+    { id: '1', value: '' },
+    { id: '2', value: '' },
+  ],
+  date: null,
+  time: null,
+};
+
+const newPollFilledOptions = [
+  { id: '1', value: '브랜드 스토리' },
+  { id: '2', value: '제품 경쟁력' },
+  { id: '3', value: '고객 경험' },
+];
+
 export default function TestPage() {
   const [selected, setSelected] = useState<SearchResult | null>(null);
   const [readNotifications, setReadNotifications] = useState<NotificationType[]>([]);
@@ -256,6 +325,94 @@ export default function TestPage() {
   const [visibleReminders, setVisibleReminders] = useState(reminders);
   const [reminderAction, setReminderAction] = useState('없음');
   const [callAction, setCallAction] = useState('없음');
+  const [pollDefaultValue, setPollDefaultValue] = useState('');
+  const [pollDeleteAction, setPollDeleteAction] = useState('없음');
+  const [pollOptions, setPollOptions] = useState<PollOptionValue[]>([
+    { id: '1', value: '' },
+    { id: '2', value: '' },
+  ]);
+  const [pollTime, setPollTime] = useState<PollTimeValue>(pollTimeSample);
+  const [pollDeadlineDate, setPollDeadlineDate] = useState<string | null>(null);
+  const [pollDeadlineTime, setPollDeadlineTime] = useState<PollTimeValue | null>(null);
+
+  const pollTomorrow = new Date();
+  pollTomorrow.setDate(pollTomorrow.getDate() + 1);
+
+  const pollFutureDate = `${pollTomorrow.getFullYear()}-${String(
+    pollTomorrow.getMonth() + 1,
+  ).padStart(2, '0')}-${String(pollTomorrow.getDate()).padStart(2, '0')}`;
+
+  const pollDeadlineSamples = [
+    { name: 'Empty', date: null, time: null },
+    { name: 'Filled', date: pollFutureDate, time: pollTimeSample },
+    { name: 'Date selected', date: pollFutureDate, time: null },
+    { name: 'Error', date: '2026-11-22', time: pollTimeSample },
+  ];
+
+  const [newPollValue, setNewPollValue] = useState<NewPollValue>(newPollEmpty);
+
+  const [newPollFormKey, setNewPollFormKey] = useState(0);
+
+  const [newPollResult, setNewPollResult] = useState('등록 전');
+
+  const newPollReady: NewPollValue = {
+    question: newPollQuestion,
+    options: newPollFilledOptions,
+    date: pollFutureDate,
+    time: pollTimeSample,
+  };
+
+  const newPollSamples: {
+    name: string;
+    value: NewPollValue;
+  }[] = [
+    {
+      name: 'Empty',
+      value: newPollEmpty,
+    },
+    {
+      name: 'Ready',
+      value: newPollReady,
+    },
+    {
+      name: 'Date picker',
+      value: {
+        ...newPollReady,
+        date: null,
+        time: null,
+      },
+    },
+    {
+      name: 'Time picker',
+      value: {
+        ...newPollReady,
+        time: null,
+      },
+    },
+    {
+      name: 'Error',
+      value: {
+        question: '',
+        options: [
+          { id: '1', value: '브랜드 스토리' },
+          { id: '2', value: '브랜드 스토리' },
+          { id: '3', value: '고객 경험' },
+        ],
+        date: '2026-11-22',
+        time: pollTimeSample,
+      },
+    },
+    {
+      name: 'Max options',
+      value: {
+        ...newPollReady,
+        options: pollOptionLabels.map((label, index) => ({
+          id: String(index + 1),
+          value: label,
+        })),
+      },
+    },
+  ];
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
@@ -676,6 +833,238 @@ export default function TestPage() {
               <NotificationItem key={item.type} {...item} time="방금 전" isRead={true} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="mb-16">
+        <h1 className="mb-4">PollOptionInput</h1>
+        <h2 className="mb-4">Variants</h2>
+        <ul className="bg-gray-white text-gray-black flex w-fit flex-col gap-5 rounded-xl p-6">
+          {pollOptionInputStates.map(({ name, value, error, className }) => (
+            <li key={name} className="flex flex-col gap-2">
+              <span>{name}</span>
+              <PollOptionInput
+                number={1}
+                value={value}
+                error={error}
+                className={className}
+                onChange={() => {}}
+              />
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-8 mb-4">Interaction</h2>
+        <p className="mb-4">입력한 내용: {pollDefaultValue || '없음'}</p>
+        <div className="bg-gray-white text-gray-black w-fit rounded-xl p-6">
+          <PollOptionInput number={1} value={pollDefaultValue} onChange={setPollDefaultValue} />
+        </div>
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">PollDeleteButton</h1>
+        <h2 className="mb-4">Variants</h2>
+        <ul className="bg-gray-white text-gray-black flex w-fit flex-wrap gap-8 rounded-xl p-6">
+          {pollDeleteButtonStates.map(({ name, disabled, className }) => (
+            <li key={name} className="flex flex-col items-center gap-2">
+              <PollDeleteButton disabled={disabled} className={className} />
+              <span>{name}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-8 mb-4">Interaction</h2>
+        <p className="mb-4">마지막 동작: {pollDeleteAction}</p>
+        <ul className="bg-gray-white text-gray-black flex w-fit gap-8 rounded-xl p-6">
+          <li className="flex flex-col items-center gap-2">
+            <PollDeleteButton onClick={() => setPollDeleteAction('삭제 버튼 클릭')} />
+            <span>default / hover</span>
+          </li>
+          <li className="flex flex-col items-center gap-2">
+            <PollDeleteButton disabled onClick={() => setPollDeleteAction('disabled 버튼 클릭')} />
+            <span>disabled</span>
+          </li>
+        </ul>
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">PollOptionList</h1>
+        <h2 className="mb-4">Variants</h2>
+        <ul className="flex flex-wrap items-start gap-8">
+          {pollOptionCounts.map((count) =>
+            [false, true].map((filled) => (
+              <li
+                key={`${count}-${filled}`}
+                className="bg-gray-white text-gray-black flex w-fit flex-col gap-4 rounded-xl p-6"
+              >
+                <span>
+                  Count={count}, Filled={filled ? 'True' : 'False'}
+                </span>
+                <PollOptionList
+                  options={Array.from({ length: count }, (_, index) => ({
+                    id: String(index + 1),
+                    value: filled ? pollOptionLabels[index] : '',
+                  }))}
+                  onChange={() => {}}
+                />
+              </li>
+            )),
+          )}
+        </ul>
+
+        <h2 className="mt-8 mb-4">Interaction</h2>
+        <p className="mb-4">선택지 개수: {pollOptions.length}개</p>
+        <Button
+          variant="secondary"
+          className="mb-4"
+          onClick={() =>
+            setPollOptions([
+              { id: '1', value: '' },
+              { id: '2', value: '' },
+            ])
+          }
+        >
+          선택지 초기화
+        </Button>
+        <div className="bg-gray-white text-gray-black w-fit rounded-xl p-6">
+          <PollOptionList options={pollOptions} onChange={setPollOptions} />
+        </div>
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">PollTimeItem</h1>
+        <h2 className="mb-4">Variants</h2>
+        <ul className="bg-gray-white text-gray-black flex w-fit gap-8 rounded-xl p-6">
+          {pollTimeItemStates.map(({ name, selected }) => (
+            <li key={name} className="flex flex-col items-center gap-2">
+              <PollTimeItem label="오후" selected={selected} />
+              <span>{name}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">PollTimePicker</h1>
+        <h2 className="mb-4">Design</h2>
+        <div className="bg-gray-white text-gray-black w-fit rounded-xl p-6">
+          <PollTimePicker value={pollTimeSample} onChange={() => {}} />
+        </div>
+
+        <h2 className="mt-8 mb-4">Interaction</h2>
+        <p className="mb-4">
+          선택한 시간: {pollTime.period} {pollTime.hour}:{String(pollTime.minute).padStart(2, '0')}
+        </p>
+        <div className="bg-gray-white text-gray-black w-fit rounded-xl p-6">
+          <PollTimePicker value={pollTime} onChange={setPollTime} />
+        </div>
+      </section>
+      <section className="mb-16">
+        <h1 className="mb-4">PollDeadlineField</h1>
+        <h2 className="mb-4">Variants</h2>
+        <ul className="flex flex-wrap items-start gap-8">
+          {pollDeadlineSamples.map(({ name, date, time }) => (
+            <li
+              key={name}
+              className="bg-gray-white text-gray-black flex w-fit flex-col gap-4 rounded-xl p-6"
+            >
+              <span>{name}</span>
+              <PollDeadlineField
+                date={date}
+                time={time}
+                onDateChange={() => {}}
+                onTimeChange={() => {}}
+              />
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-8 mb-4">Picker Variants</h2>
+        <ul className="flex flex-wrap items-start gap-8">
+          <li className="bg-gray-white text-gray-black flex min-h-140 w-fit flex-col justify-end gap-4 rounded-xl p-6">
+            <span>Date picker (날짜 버튼 클릭)</span>
+            <PollDeadlineField
+              date={null}
+              time={null}
+              onDateChange={() => {}}
+              onTimeChange={() => {}}
+            />
+          </li>
+          <li className="bg-gray-white text-gray-black flex min-h-140 w-fit flex-col justify-end gap-4 rounded-xl p-6">
+            <span>Time picker (시간 버튼 클릭)</span>
+            <PollDeadlineField
+              date={pollFutureDate}
+              time={null}
+              onDateChange={() => {}}
+              onTimeChange={() => {}}
+            />
+          </li>
+        </ul>
+
+        <h2 className="mt-8 mb-4">Interaction</h2>
+        <p className="mb-4">
+          선택한 날짜: {pollDeadlineDate ?? '없음'} / 선택한 시간:{' '}
+          {pollDeadlineTime
+            ? `${pollDeadlineTime.period} ${pollDeadlineTime.hour}:${String(
+                pollDeadlineTime.minute,
+              ).padStart(2, '0')}`
+            : '없음'}
+        </p>
+        <Button
+          variant="secondary"
+          className="mb-4"
+          onClick={() => {
+            setPollDeadlineDate(null);
+            setPollDeadlineTime(null);
+          }}
+        >
+          마감 설정 초기화
+        </Button>
+        <div className="bg-gray-white text-gray-black flex min-h-140 w-fit flex-col justify-end rounded-xl p-6">
+          <PollDeadlineField
+            date={pollDeadlineDate}
+            time={pollDeadlineTime}
+            onDateChange={setPollDeadlineDate}
+            onTimeChange={setPollDeadlineTime}
+          />
+        </div>
+      </section>
+
+      <section className="mb-16">
+        <h1 className="mb-4">NewPollForm</h1>
+        <h2 className="mb-4">Variants</h2>
+
+        <ul className="flex flex-wrap items-start gap-8">
+          {newPollSamples.map((sample) => (
+            <li
+              key={sample.name}
+              className="bg-gray-white text-gray-black flex w-fit flex-col gap-4 rounded-xl p-6"
+            >
+              <span>{sample.name}</span>
+
+              <NewPollForm
+                value={sample.value}
+                onChange={() => {}}
+                onCreate={() => {}}
+                onClose={() => {}}
+              />
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-8 mb-4">Interaction</h2>
+        <p className="mb-4">{newPollResult}</p>
+
+        <div className="bg-gray-white text-gray-black w-fit rounded-xl p-6">
+          <NewPollForm
+            key={newPollFormKey}
+            value={newPollValue}
+            onChange={setNewPollValue}
+            onCreate={(value) =>
+              setNewPollResult(`등록 완료: ${value.question} / 선택지 ${value.options.length}개`)
+            }
+            onClose={() => {
+              setNewPollValue(newPollEmpty);
+              setNewPollFormKey((prev) => prev + 1);
+              setNewPollResult('취소');
+            }}
+          />
         </div>
       </section>
     </main>
