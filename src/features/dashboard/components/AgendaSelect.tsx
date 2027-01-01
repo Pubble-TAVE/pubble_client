@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { cn } from '@/shared/utils/cn';
+import { useDismiss } from '@/shared/hooks/useDismiss';
 import chevronDown from '@/assets/dashboard/agenda-chevron-down.svg';
 import chevronUp from '@/assets/dashboard/agenda-chevron-up.svg';
 import checkIcon from '@/assets/dashboard/agenda-check.svg';
@@ -28,29 +29,7 @@ export default function AgendaSelect({
 
   const selectedAgenda = agendas.find((agenda) => agenda.id === selectedId);
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    function handleOutsideClick(event: PointerEvent) {
-      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
-        setIsOpen(false);
-      }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
-      }
-    }
-
-    document.addEventListener('pointerdown', handleOutsideClick);
-    document.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.removeEventListener('pointerdown', handleOutsideClick);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen]);
+  useDismiss(containerRef, isOpen, () => setIsOpen(false));
 
   if (!selectedAgenda) return null;
 

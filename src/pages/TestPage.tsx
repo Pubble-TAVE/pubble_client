@@ -343,6 +343,9 @@ export default function TestPage() {
   const [selectedFilter, setSelectedFilter] = useState<FilterCategory>('전체');
   const [selectedAgendaId, setSelectedAgendaId] = useState('1');
   const [emptyAgendaId, setEmptyAgendaId] = useState('before');
+  const [draftPollId, setDraftPollId] = useState<string>();
+  const [savedPollId, setSavedPollId] = useState<string>();
+  const [isPollEditing, setIsPollEditing] = useState(false);
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
@@ -916,6 +919,51 @@ export default function TestPage() {
 
       <section className="mt-16">
         <h1 className="mb-6">PollCard</h1>
+
+        <div className="mb-8 flex flex-col gap-2">
+          <h2>Interactive</h2>
+
+          <PollCard
+            question="러쉬는 어떤 호들갑인가?"
+            options={
+              savedPollId && !isPollEditing
+                ? savedPollId === '1'
+                  ? pollCardResult1
+                  : savedPollId === '2'
+                    ? pollCardResult2
+                    : pollCardResult3
+                : pollCardOptions
+            }
+            participantCount={savedPollId ? 9 : 8}
+            totalCount={9}
+            deadline="22:45 마감"
+            state={
+              isPollEditing
+                ? 'editing'
+                : savedPollId
+                  ? 'completed'
+                  : draftPollId
+                    ? 'selected'
+                    : 'before'
+            }
+            selectedId={isPollEditing ? draftPollId : (savedPollId ?? draftPollId)}
+            progressPercent={((savedPollId ? 301 : 268) / 303) * 100}
+            onSelect={setDraftPollId}
+            onVote={() => setSavedPollId(draftPollId)}
+            onEdit={() => {
+              setDraftPollId(savedPollId);
+              setIsPollEditing(true);
+            }}
+            onCancel={() => {
+              setDraftPollId(savedPollId);
+              setIsPollEditing(false);
+            }}
+            onSave={() => {
+              setSavedPollId(draftPollId);
+              setIsPollEditing(false);
+            }}
+          />
+        </div>
 
         <div className="flex flex-wrap items-start gap-6">
           <div className="flex flex-col gap-2">
