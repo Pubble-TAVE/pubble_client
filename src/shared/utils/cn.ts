@@ -9,6 +9,7 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: [
         'heading-bold',
+        'body1-bold',
         'body2-bold',
         'body3-regular',
         'body3-medium',
@@ -22,7 +23,16 @@ const twMerge = extendTailwindMerge({
         'caption2-bold',
       ],
       radius: ['badge', 'summary', 'summary-icon'],
-      shadow: ['card', 'menu', 'dropdown', 'call', 'call-cooldown', 'label'],
+      shadow: [
+        'card',
+        'menu',
+        'dropdown',
+        'call',
+        'call-cooldown',
+        'label',
+        'dashboard',
+        'agenda-dropdown',
+      ],
     },
   },
 });

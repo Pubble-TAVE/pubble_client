@@ -1,3 +1,4 @@
+
 @theme {
   --font-sans: 'SUIT Variable', sans-serif;
 
@@ -8,6 +9,7 @@
   --color-main-5: #f7fffe;
   --color-secondary-1: #5c41fe;
   --color-secondary-2: #8483fa;
+  --color-secondary-3: #d1c6fc;
   --color-secondary-4: #dfd6ff;
   --color-secondary-5: #f9f6ff;
   --color-gray-white: #ffffff;
@@ -40,6 +42,9 @@
   --text-heading-bold: 20px;
   --text-heading-bold--line-height: 26px;
   --text-heading-bold--font-weight: 700;
+  --text-body1-bold: 18px;
+  --text-body1-bold--line-height: 24px;
+  --text-body1-bold--font-weight: 700;
   --text-body2-bold: 16px;
   --text-body2-bold--line-height: 22px;
   --text-body2-bold--font-weight: 700;
@@ -85,4 +90,6 @@
   --shadow-call: 0 8px 20px 0 #0d0a2638;
   --shadow-call-cooldown: 0 8px 20px 0 #59595947;
   --shadow-label: 0 4px 12px 0 #0000000f;
+  --shadow-dashboard: 0 4px 20px 0 #0000000a;
+  --shadow-agenda-dropdown: 0 10px 28px 0 #0f0d331f;
 }

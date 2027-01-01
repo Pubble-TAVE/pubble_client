@@ -36,6 +36,15 @@ import SearchResultItem, { type SearchResult } from '@/components/layout/Header/
 import NotificationItem, {
   type NotificationType,
 } from '@/features/home/components/NotificationItem';
+import FilterChip, { type FilterCategory } from '@/features/dashboard/components/FilterChip';
+import SummaryAvatar, {
+  type SummaryAvatarColor,
+} from '@/features/dashboard/components/SummaryAvatar';
+import AgendaSelect, { type Agenda } from '@/features/dashboard/components/AgendaSelect';
+import MeetingDashboardEmpty from '@/features/dashboard/components/MeetingDashboardEmpty';
+import PollOption from '@/features/dashboard/components/PollOption';
+import PollButton from '@/features/dashboard/components/PollButton';
+import PollCard from '@/features/dashboard/components/PollCard';
 
 const icons = [
   { name: 'settings', label: '설정', icon: SettingsIcon },
@@ -238,6 +247,81 @@ const replyQuoteWidths = [
   { name: '넓은 부모', className: 'w-full max-w-200' },
 ];
 
+const filterSamples: {
+  category: FilterCategory;
+  count: number;
+}[] = [
+  { category: '전체', count: 8 },
+  { category: '일치', count: 2 },
+  { category: '불일치', count: 2 },
+  { category: '신규', count: 2 },
+  { category: '확인 필요', count: 2 },
+];
+
+const summaryAvatarColors: SummaryAvatarColor[] = ['indigo', 'teal', 'coral', 'mustard', 'slate'];
+
+const agendaSamples: Agenda[] = [
+  {
+    id: '1',
+    title: '러쉬는 호들갑인가?',
+    date: '11.22',
+  },
+  {
+    id: '2',
+    title: '러쉬의 브랜드 경험을 어떻게 조사할까?',
+    date: '11.20',
+  },
+  {
+    id: '3',
+    title: '러쉬를 조사 대상으로 선정할까?',
+    date: '11.18',
+  },
+  {
+    id: '4',
+    title: '주목할 만한 브랜드는 무엇일까?',
+    date: '11.16',
+  },
+  {
+    id: '5',
+    title: '최근 브랜드 동향은?',
+    date: '11.13',
+  },
+  {
+    id: '6',
+    title: '현재 페스티벌의 핫이슈는 무엇일까?',
+    date: '11.10',
+  },
+  {
+    id: '7',
+    title: '어떤 브랜드를 조사할까?',
+    date: '11.07',
+  },
+];
+
+const pollCardOptions = [
+  { id: '1', label: '선한 호들갑', count: 6 },
+  { id: '2', label: '부정적인 호들갑', count: 0 },
+  { id: '3', label: '중립', count: 2 },
+];
+
+const pollCardResult1 = [
+  { id: '1', label: '선한 호들갑', count: 7, percent: 78 },
+  { id: '2', label: '부정적인 호들갑', count: 0, percent: 0 },
+  { id: '3', label: '중립', count: 2, percent: 22 },
+];
+
+const pollCardResult2 = [
+  { id: '1', label: '선한 호들갑', count: 6, percent: 67 },
+  { id: '2', label: '부정적인 호들갑', count: 1, percent: 11 },
+  { id: '3', label: '중립', count: 2, percent: 22 },
+];
+
+const pollCardResult3 = [
+  { id: '1', label: '선한 호들갑', count: 6, percent: 67 },
+  { id: '2', label: '부정적인 호들갑', count: 0, percent: 0 },
+  { id: '3', label: '중립', count: 3, percent: 33 },
+];
+
 export default function TestPage() {
   const [selected, setSelected] = useState<SearchResult | null>(null);
   const [readNotifications, setReadNotifications] = useState<NotificationType[]>([]);
@@ -256,6 +340,12 @@ export default function TestPage() {
   const [visibleReminders, setVisibleReminders] = useState(reminders);
   const [reminderAction, setReminderAction] = useState('없음');
   const [callAction, setCallAction] = useState('없음');
+  const [selectedFilter, setSelectedFilter] = useState<FilterCategory>('전체');
+  const [selectedAgendaId, setSelectedAgendaId] = useState('1');
+  const [emptyAgendaId, setEmptyAgendaId] = useState('before');
+  const [draftPollId, setDraftPollId] = useState<string>();
+  const [savedPollId, setSavedPollId] = useState<string>();
+  const [isPollEditing, setIsPollEditing] = useState(false);
 
   return (
     <main className="bg-gray-black text-gray-white min-h-screen p-8">
@@ -675,6 +765,280 @@ export default function TestPage() {
             {notificationSamples.map((item) => (
               <NotificationItem key={item.type} {...item} time="방금 전" isRead={true} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h1 className="mb-6">FilterChip</h1>
+
+        <div className="flex flex-col gap-6">
+          <div>
+            <h2 className="mb-3">Off</h2>
+            <div className="flex flex-wrap gap-2">
+              {filterSamples.map((item) => (
+                <FilterChip key={item.category} {...item} selected={false} />
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="mb-3">On</h2>
+            <div className="flex flex-wrap gap-2">
+              {filterSamples.map((item) => (
+                <FilterChip key={item.category} {...item} selected={true} />
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="mb-3">Interactive</h2>
+            <div className="flex flex-wrap gap-2">
+              {filterSamples.map((item) => (
+                <FilterChip
+                  key={item.category}
+                  {...item}
+                  selected={selectedFilter === item.category}
+                  onClick={() => setSelectedFilter(item.category)}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h1 className="mb-6">SummaryAvatar</h1>
+
+        <div className="flex flex-wrap gap-6">
+          {summaryAvatarColors.map((color) => (
+            <div key={color} className="flex flex-col items-center gap-2">
+              <SummaryAvatar color={color} />
+              <span>{color}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h1 className="mb-6">AgendaSelect</h1>
+
+        <div className="bg-gray-white min-h-[400px] w-fit min-w-[324px] rounded-xl p-8">
+          <AgendaSelect
+            agendas={agendaSamples}
+            selectedId={selectedAgendaId}
+            onSelect={setSelectedAgendaId}
+          />
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h1 className="mb-6">MeetingDashboardEmpty</h1>
+
+        <div className="h-175">
+          <MeetingDashboardEmpty
+            agendas={[
+              {
+                id: 'before',
+                title: '회의 시작 전',
+                date: '11.22',
+              },
+            ]}
+            selectedId={emptyAgendaId}
+            onSelect={setEmptyAgendaId}
+          />
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h1 className="mb-6">PollOption</h1>
+
+        <div className="flex flex-wrap gap-6">
+          <div className="flex flex-col gap-2">
+            <span>Default</span>
+            <PollOption label="선한 호들갑" count={4} />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Hover</span>
+            <PollOption label="선한 호들갑" count={4} state="hover" />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Selected</span>
+            <PollOption label="선한 호들갑" count={4} state="selected" />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Result-Mine</span>
+            <PollOption label="선한 호들갑" count={4} percent={71} state="result-mine" />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Result-Other</span>
+            <PollOption label="선한 호들갑" count={2} percent={29} state="result-other" />
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h1 className="mb-6">PollButton</h1>
+
+        <div className="flex flex-wrap gap-6">
+          <div className="flex flex-col gap-2">
+            <span>Primary / Default</span>
+            <PollButton variant="primary" state="default" />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Primary / Hover</span>
+            <PollButton variant="primary" state="hover" />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Primary / Disabled</span>
+            <PollButton variant="primary" state="disabled" />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Secondary / Default</span>
+            <PollButton variant="secondary" state="default" />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Secondary / Hover</span>
+            <PollButton variant="secondary" state="hover" />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span>Secondary / Disabled</span>
+            <PollButton variant="secondary" state="disabled" />
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h1 className="mb-6">PollCard</h1>
+
+        <div className="mb-8 flex flex-col gap-2">
+          <h2>Interactive</h2>
+
+          <PollCard
+            question="러쉬는 어떤 호들갑인가?"
+            options={
+              savedPollId && !isPollEditing
+                ? savedPollId === '1'
+                  ? pollCardResult1
+                  : savedPollId === '2'
+                    ? pollCardResult2
+                    : pollCardResult3
+                : pollCardOptions
+            }
+            participantCount={savedPollId ? 9 : 8}
+            totalCount={9}
+            deadline="22:45 마감"
+            state={
+              isPollEditing
+                ? 'editing'
+                : savedPollId
+                  ? 'completed'
+                  : draftPollId
+                    ? 'selected'
+                    : 'before'
+            }
+            selectedId={isPollEditing ? draftPollId : (savedPollId ?? draftPollId)}
+            progressPercent={((savedPollId ? 301 : 268) / 303) * 100}
+            onSelect={setDraftPollId}
+            onVote={() => setSavedPollId(draftPollId)}
+            onEdit={() => {
+              setDraftPollId(savedPollId);
+              setIsPollEditing(true);
+            }}
+            onCancel={() => {
+              setDraftPollId(savedPollId);
+              setIsPollEditing(false);
+            }}
+            onSave={() => {
+              setSavedPollId(draftPollId);
+              setIsPollEditing(false);
+            }}
+          />
+        </div>
+
+        <div className="flex flex-wrap items-start gap-6">
+          <div className="flex flex-col gap-2">
+            <span>투표 전 / 선택 없음</span>
+            <PollCard
+              question="러쉬는 어떤 호들갑인가?"
+              options={pollCardOptions}
+              participantCount={8}
+              totalCount={9}
+              deadline="22:45 마감"
+              state="before"
+              progressPercent={(268 / 303) * 100}
+            />
+          </div>
+
+          {['1', '2', '3'].map((id) => (
+            <div key={`selected-${id}`} className="flex flex-col gap-2">
+              <span>선택함 / 선택 {id}</span>
+              <PollCard
+                question="러쉬는 어떤 호들갑인가?"
+                options={pollCardOptions}
+                participantCount={8}
+                totalCount={9}
+                deadline="22:45 마감"
+                state="selected"
+                selectedId={id}
+                progressPercent={(268 / 303) * 100}
+              />
+            </div>
+          ))}
+
+          {[pollCardResult1, pollCardResult2, pollCardResult3].map((options, index) => (
+            <div key={`completed-${index}`} className="flex flex-col gap-2">
+              <span>투표 완료 / 선택 {index + 1}</span>
+              <PollCard
+                question="러쉬는 어떤 호들갑인가?"
+                options={options}
+                participantCount={9}
+                totalCount={9}
+                deadline="22:45 마감"
+                state="completed"
+                selectedId={String(index + 1)}
+                progressPercent={(301 / 303) * 100}
+              />
+            </div>
+          ))}
+
+          {['1', '2', '3'].map((id) => (
+            <div key={`editing-${id}`} className="flex flex-col gap-2">
+              <span>수정 중 / 선택 {id}</span>
+              <PollCard
+                question="러쉬는 어떤 호들갑인가?"
+                options={pollCardOptions}
+                participantCount={9}
+                totalCount={9}
+                deadline="22:45 마감"
+                state="editing"
+                selectedId={id}
+                progressPercent={(301 / 303) * 100}
+              />
+            </div>
+          ))}
+
+          <div className="flex flex-col gap-2">
+            <span>종료 / 선택 1</span>
+            <PollCard
+              question="러쉬는 어떤 호들갑인가?"
+              options={pollCardResult1}
+              participantCount={9}
+              totalCount={9}
+              deadline="11/22 · 22:45 종료"
+              state="closed"
+              selectedId="1"
+              progressPercent={(301 / 303) * 100}
+            />
           </div>
         </div>
       </section>
