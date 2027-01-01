@@ -18,6 +18,7 @@
   --color-gray-3: #bababa;
   --color-gray-4: #888787;
   --color-gray-5: #595959;
+  --color-dim: #00000040;
   --color-active-active: #48a9df;
   --color-active-right: #52c78e;
   --color-active-warning: #f2d35c;
@@ -37,9 +38,15 @@
   --color-user-background-orange: #fdf2e8;
   --color-user-background-purple: #f2effb;
 
+  --text-sub-title-bold: 28px;
+  --text-sub-title-bold--line-height: 100%;
+  --text-sub-title-bold--font-weight: 700;
   --text-heading-bold: 20px;
   --text-heading-bold--line-height: 26px;
   --text-heading-bold--font-weight: 700;
+  --text-body2-medium: 16px;
+  --text-body2-medium--line-height: 22px;
+  --text-body2-medium--font-weight: 500;
   --text-body2-bold: 16px;
   --text-body2-bold--line-height: 22px;
   --text-body2-bold--font-weight: 700;
@@ -55,6 +62,12 @@
   --text-summary-regular: 13px;
   --text-summary-regular--line-height: 20px;
   --text-summary-regular--font-weight: 400;
+  --text-summary-medium: 13px;
+  --text-summary-medium--line-height: 20px;
+  --text-summary-medium--font-weight: 500;
+  --text-summary-bold: 13px;
+  --text-summary-bold--line-height: 20px;
+  --text-summary-bold--font-weight: 700;
   --text-caption1-regular: 12px;
   --text-caption1-regular--line-height: 18px;
   --text-caption1-regular--font-weight: 400;

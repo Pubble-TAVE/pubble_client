@@ -1,18 +1,8 @@
 import { useState } from 'react';
 import { cn } from '@/shared/utils/cn';
+import { profileColors, type ProfileColor } from '@/shared/utils/profileColors';
 
-const colorClasses = {
-  main: 'bg-main-1',
-  blue: 'bg-user-blue',
-  red: 'bg-user-red',
-  pink: 'bg-user-pink',
-  yellow: 'bg-user-yellow',
-  green: 'bg-user-green',
-  orange: 'bg-user-orange',
-  purple: 'bg-user-purple',
-};
-
-export type AvatarColor = keyof typeof colorClasses;
+export type AvatarColor = ProfileColor;
 
 const smallColorClasses: Record<AvatarColor, string> = {
   main: 'bg-main-3 text-active-right',
@@ -28,6 +18,13 @@ const smallColorClasses: Record<AvatarColor, string> = {
 const sizeClasses = {
   sm: 'size-5.5',
   md: 'size-10',
+  lg: 'size-24',
+};
+
+const textClasses = {
+  sm: 'text-caption2-bold',
+  md: 'text-body2-bold text-gray-black',
+  lg: 'text-sub-title-bold text-gray-black',
 };
 
 export type AvatarSize = keyof typeof sizeClasses;
@@ -64,7 +61,7 @@ export default function Avatar({
       className={cn(
         'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full',
         sizeClasses[size],
-        size === 'sm' ? smallColorClasses[color] : colorClasses[color],
+        size === 'sm' ? smallColorClasses[color] : profileColors[color],
         className,
       )}
     >
@@ -76,10 +73,7 @@ export default function Avatar({
           className="size-full object-cover"
         />
       ) : (
-        <span
-          aria-hidden="true"
-          className={size === 'sm' ? 'text-caption2-bold' : 'text-body2-bold text-gray-black'}
-        >
+        <span aria-hidden="true" className={textClasses[size]}>
           {getLastCharacter(name)}
         </span>
       )}

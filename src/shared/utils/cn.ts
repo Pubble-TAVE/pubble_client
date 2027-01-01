@@ -8,12 +8,16 @@ const twMerge = extendTailwindMerge({
     },
     theme: {
       text: [
+        'sub-title-bold',
         'heading-bold',
+        'body2-medium',
         'body2-bold',
         'body3-regular',
         'body3-medium',
         'body3-bold',
         'summary-regular',
+        'summary-medium',
+        'summary-bold',
         'caption1-regular',
         'caption1-medium',
         'caption1-bold',
