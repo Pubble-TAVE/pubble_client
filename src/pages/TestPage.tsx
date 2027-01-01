@@ -558,7 +558,10 @@ export default function TestPage() {
       <section className="mb-16">
         <h1 className="mb-4">Header</h1>
         <div className="bg-gray-1 min-h-80 p-10">
-          <Header user={{ nickname: '김준', color: 'orange' }} hasUnreadNotification />
+          <Header
+            user={{ nickname: '김준', email: 'minjun@example.com', color: 'orange' }}
+            hasUnreadNotification
+          />
         </div>
       </section>
       <section className="mb-16">

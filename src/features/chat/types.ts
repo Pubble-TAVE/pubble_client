@@ -1,5 +1,6 @@
 import type { ButtonVariant } from '@/shared/components/Button';
 import type { AvatarColor } from '@/shared/components/Avatar';
+import type { ProfileColor } from '@/shared/utils/profileColors';
 
 export interface MessageSender {
   nickname: string;
@@ -135,6 +136,38 @@ export interface Reminder {
   type: ReminderType;
   name: string;
   description?: string;
+}
+
+export interface MeetingMember {
+  id: number;
+  nickname: string;
+  imageUrl?: string;
+  color?: AvatarColor;
+}
+
+export interface MeetingSettings {
+  name: string;
+  color: AvatarColor;
+  imageUrl?: string;
+  inviteCode: string;
+  inviteLink: string;
+}
+
+export interface MeetingNotificationSettings {
+  meeting: boolean;
+  deadline: boolean;
+}
+
+export interface TaskMember {
+  id: number;
+  name: string;
+  color: ProfileColor;
+}
+
+export interface NewTask {
+  title: string;
+  assigneeIds: number[];
+  dueDate: string;
 }
 
 export interface Message {
